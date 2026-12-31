@@ -1,0 +1,75 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  overflow: auto;
+}
+
+#stage {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  background: #f08cd5;
+}
+
+/* Cloudy pink background */
+.sky {
+  position: fixed;   /* stays still while you scroll */
+  inset: -20%;
+  filter: blur(28px);
+  background:
+    radial-gradient(40% 60% at 12% 15%, #fff 30%, transparent 75%),
+    radial-gradient(55% 14% at 65% 30%, #e981cd 20%, transparent 80%),
+    radial-gradient(30% 45% at 18% 60%, #d382c8 10%, transparent 75%),
+    radial-gradient(45% 25% at 85% 85%, #fff 20%, transparent 75%),
+    radial-gradient(50% 60% at 80% 8%, #e8f6fc, transparent 75%),
+    #f08cd5;
+}
+
+.imgs {
+  --size: 80;       /* bigger number = bigger image */
+
+  position: relative;
+  flex-shrink: 0;
+  width: calc(var(--size) * 1vw);
+  margin: auto;      /* centers it when it fits */
+}
+
+.imgs img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#disc {
+  position: fixed;    /* stays in place while scrolling */
+  right: 24px;
+  top: 24px;
+  width: 90px;
+  height: 90px;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  background:
+    radial-gradient(circle,
+      #fff 0 6%,
+      #ff4fa3 7% 32%,
+      transparent 33%),
+    conic-gradient(#222, #666, #222, #222, #666, #222);
+  animation: spin 3s linear infinite;
+  animation-play-state: paused;
+}
+
+#disc.playing {
+  animation-play-state: running;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

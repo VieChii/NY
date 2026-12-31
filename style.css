@@ -1,0 +1,257 @@
+:root {
+  --aqua: #ea93e7;
+  --card: #fdfbfd;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--aqua);
+}
+
+#stage {
+  position: relative;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  cursor: pointer;
+  overflow: hidden;
+  background: var(--aqua);
+}
+
+/* Cloudy pink background */
+.sky {
+  position: absolute;
+  inset: -20%;
+  opacity: 0;
+  filter: blur(28px);
+  background:
+    radial-gradient(40% 60% at 12% 15%, #fff 30%, transparent 75%),
+    radial-gradient(55% 14% at 65% 30%, #e981cd 20%, transparent 80%),
+    radial-gradient(30% 45% at 18% 60%, #d382c8 10%, transparent 75%),
+    radial-gradient(45% 25% at 85% 85%, #fff 20%, transparent 75%),
+    radial-gradient(50% 60% at 80% 8%, #e8f6fc, transparent 75%),
+    #f08cd5;
+}
+
+/* Tilted white patch behind the box */
+.sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(45% 18% at 50% 50%, #fff 40%, transparent 75%);
+  rotate: -30deg;
+}
+
+/* White card */
+.card {
+  position: relative;
+  width: min(60cqw, 48cqh);
+  aspect-ratio: 1 / 1.07;
+  background: var(--card);
+  border-radius: 4%;
+  box-shadow: 0 10px 40px #1b6f8f33;
+  container-type: inline-size;
+  opacity: 0;
+}
+
+/* Year numbers */
+.year {
+  position: absolute;
+  top: 22.5%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  font-family: Oswald, "Arial Narrow", sans-serif;
+  font-weight: 700;
+  font-size: 29cqw;
+  line-height: 1.3;
+  color: var(--aqua);
+}
+
+.slot {
+  position: relative;
+  width: .53em;
+  height: 1.3em;
+  overflow: hidden;
+}
+
+.slot b {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  transform: translateY(110%);
+}
+
+/* Outlined 6 */
+.six {
+  color: var(--card);
+  -webkit-text-stroke: .014em var(--aqua);
+}
+
+/* Thin lines */
+.line {
+  position: absolute;
+  right: 13%;
+  width: 16%;
+  height: 1px;
+  background: #9aa9b055;
+}
+
+.line-top {
+  top: 27.5%;
+  right: 19%;
+  
+}
+
+.line-bottom {
+  top: 56%;
+  right: 19%;
+}
+
+/* OPEN button */
+.open {
+  position: absolute;
+  left: 50%;
+  top: 66%;
+  translate: -50%;
+  font-family: Oswald, sans-serif;
+  font-weight: 700;
+  font-size: 4cqw;
+  color: var(--aqua);
+  background: none;
+  border: 1.5px solid var(--aqua);
+  border-radius: 99px;
+  padding: .3em 2.6em;
+  cursor: pointer;
+  opacity: 0;
+}
+
+/* When each animation starts */
+.go .sky {
+  animation:
+    fade .6s .45s forwards,
+    drift 7s .45s ease-in-out infinite alternate;
+}
+
+.go .card {
+  animation: pop .5s .15s cubic-bezier(.2, .8, .2, 1) forwards;
+}
+
+.go .six {
+  animation:
+    six-in .55s .8s cubic-bezier(.2, .8, .2, 1) forwards,
+    six-out .7s 1.75s cubic-bezier(.6, 0, .3, 1) forwards;
+}
+
+.go .seven {
+  animation: seven-in 1s 1.8s cubic-bezier(.3, .7, .2, 1) forwards;
+}
+
+.go .open {
+  animation: fade .5s 2.2s forwards;
+}
+
+/* The animations */
+@keyframes fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate(6%, -4%) rotate(6deg) scale(1.08);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes six-in {
+  to {
+    transform: none;
+  }
+}
+
+@keyframes six-out {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(-110%);
+  }
+}
+
+@keyframes seven-in {
+  0% {
+    transform: translateY(110%) rotate(8deg);
+  }
+  60% {
+    transform: translateY(7%) rotate(5deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Pink OPEN button */
+.open {
+  color: #e75fc4;
+  background: transparent;
+  border-color: #e75fc4;
+  -webkit-text-fill-color: #e75fc4;
+}
+
+a,
+a:visited {
+  text-decoration: none;
+}
+
+/* Snoopy stays on the box's bottom-left corner */
+.imgs {
+  position: absolute;
+  left: -43%;
+  bottom: -15%;
+  width: 80%;
+}
+
+.imgs img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Snoopy stays on the box's bottom-left corner */
+.imgse {
+  position: absolute;
+  left: 70%;
+  bottom: 55%;
+  width: 70%;
+}
+
+.imgse img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
