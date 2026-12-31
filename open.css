@@ -73,3 +73,23 @@ body {
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
+
+/* phones */
+@media (max-width: 600px) {
+  #stage {
+    overflow-x: clip;   /* no sideways scrolling */
+  }
+
+  .imgs {
+    --size: 120;        /* bigger number = bigger image */
+    margin: auto 0;
+    margin-left: calc((100% - var(--size) * 1vw) / 2);  /* keeps it centered */
+  }
+
+  #disc {
+    width: 60px;
+    height: 60px;
+    top: 12px;
+    right: 12px;
+  }
+}
