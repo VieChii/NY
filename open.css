@@ -81,7 +81,7 @@ body {
   }
 
   .imgs {
-    --size: 120;        /* bigger number = bigger image */
+    --size: 130;        /* bigger number = bigger image */
     margin: auto 0;
     margin-left: calc((100% - var(--size) * 1vw) / 2);  /* keeps it centered */
   }
